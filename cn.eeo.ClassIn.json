@@ -270,7 +270,7 @@
             "build-commands": [
                 "install -d /app/bridge",
                 "install screenbridge.py classin-bridge.py screenproxy.c /app/bridge/",
-                "gcc -shared -fPIC -O2 -o '/app/bridge/screenproxy.so' /app/bridge/screenproxy.c -ldl -lX11 -lxcb -lxcb-shm",
+                "cc -shared -fPIC -O2 -o '/app/bridge/screenproxy.so' /app/bridge/screenproxy.c -ldl -lX11 -lxcb -lxcb-shm",
                 "rm -f /app/bridge/screenproxy.c"
             ]
         },
