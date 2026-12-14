@@ -116,6 +116,9 @@ Feel free to open an issue or submit a PR anytime!
 
 ## 📄 License
 
-This wrapper is licensed under the GPL-3.0-only license.
+This project is licensed under different terms depending on the component:
+
+* **Wrapper & bridge scripts**: Licensed under **GPL-3.0-only** — see [LICENSE.GPL3](LICENSE.GPL3) for details.
+* **Library components**: Licensed under **LGPL-3.0-only** — see [LICENSE.LGPL3](LICENSE.LGPL3) for details.
 
 ClassIn is a registered trademark of Empower Education Online Ltd. (EEO). This project is community-maintained and is not affiliated with, supported, or endorsed by EEO.
