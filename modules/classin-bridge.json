@@ -1,0 +1,24 @@
+{
+    "name": "classin-bridge",
+    "buildsystem": "simple",
+    "sources": [
+        {
+            "type": "file",
+            "path": "../bridge/classin-bridge.py"
+        },
+        {
+            "type": "file",
+            "path": "../bridge/screenbridge.py"
+        },
+        {
+            "type": "file",
+            "path": "../bridge/screenproxy.c"
+        }
+    ],
+    "build-commands": [
+        "install -d /app/bridge",
+        "install screenbridge.py classin-bridge.py screenproxy.c /app/bridge/",
+        "cc -shared -fPIC -O2 -o '/app/bridge/screenproxy.so' /app/bridge/screenproxy.c -ldl -lX11 -lxcb -lxcb-shm",
+        "rm -f /app/bridge/screenproxy.c"
+    ]
+}

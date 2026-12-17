@@ -1,0 +1,118 @@
+{
+    "name": "classin",
+    "buildsystem": "simple",
+    "sources": [
+        {
+            "type": "extra-data",
+            "filename": "classin-amd64.deb",
+            "only-arches": [
+                "x86_64"
+            ],
+            "url": "https://www.eeo.cn/download/client/classin_6.0.11.2387_amd64.deb",
+            "sha256": "368da876803c263e13ad30a9a84dedb41a9866d60f1a8e3bb8da959a284655d0",
+            "size": 490006784,
+            "x-checker-data": {
+                "type": "json",
+                "url": "https://www.eeo.cn/sysshare/custom/download_conf.json",
+                "version-query": ".[] | select(.confName==\"eeocn_linux_amd64_version\") | .confValue",
+                "url-query": ".[] | select(.confName==\"eeocn_linux_amd64\") | .confValue"
+            }
+        },
+        {
+            "type": "extra-data",
+            "filename": "classin-arm64.deb",
+            "only-arches": [
+                "aarch64"
+            ],
+            "url": "https://www.eeo.cn/download/client/classin_6.0.11.2388_arm64.deb",
+            "sha256": "9ae397930d4082551f5505626a297fbb3f36b517399af0adde70c81daf4281cd",
+            "size": 454021876,
+            "x-checker-data": {
+                "type": "json",
+                "url": "https://www.eeo.cn/sysshare/custom/download_conf.json",
+                "version-query": ".[] | select(.confName==\"eeocn_linux_arm_version\") | .confValue",
+                "url-query": ".[] | select(.confName==\"eeocn_linux_arm\") | .confValue"
+            }
+        },
+        {
+            "type": "file",
+            "path": "../install.sh"
+        }
+    ],
+    "build-commands": [
+        "install -Dm 755 install.sh /app/bin/apply_extra",
+        "install /usr/bin/ar /app/bin/ar"
+    ],
+    "modules": [
+        {
+            "name": "classin-wrapper",
+            "buildsystem": "simple",
+            "sources": [
+                {
+                    "type": "file",
+                    "path": "../classin-wrapper"
+                },
+                {
+                    "type": "file",
+                    "path": "../cn.eeo.ClassIn.metainfo.xml"
+                },
+                {
+                    "type": "file",
+                    "path": "../cn.eeo.ClassIn.xml"
+                },
+                {
+                    "type": "file",
+                    "path": "../cn.eeo.ClassIn.desktop"
+                },
+                {
+                    "type": "file",
+                    "path": "../classin.svg"
+                }
+            ],
+            "build-commands": [
+                "install -d /app/bin",
+                "install classin-wrapper /app/bin/classin-wrapper",
+                "install -d /app/share/metainfo",
+                "install -m644 cn.eeo.ClassIn.metainfo.xml /app/share/metainfo/cn.eeo.ClassIn.metainfo.xml",
+                "install -d /app/share/applications",
+                "install -m644 cn.eeo.ClassIn.desktop /app/share/applications/cn.eeo.ClassIn.desktop",
+                "install -d /app/share/icons/hicolor/scalable/apps",
+                "install -m644 classin.svg /app/share/icons/hicolor/scalable/apps/cn.eeo.ClassIn.svg",
+                "install -d /app/share/mime/packages",
+                "install -m644 cn.eeo.ClassIn.xml /app/share/mime/packages/cn.eeo.ClassIn.xml"
+            ]
+        },
+        {
+            "name": "classin-libs",
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -d /app/lib",
+                "sh -c 'case \"$(uname -m)\" in x86_64) d=\"/usr/lib/x86_64-linux-gnu\" ;; aarch64) d=\"/usr/lib/aarch64-linux-gnu\" ;; *) exit 1 ;; esac; [ -d \"$d\" ] || d=\"/usr/lib\"; install -t /app/lib \"$d\"/libsframe.so* \"$d\"/libbfd-*.so'"
+            ]
+        },
+        {
+            "name": "classin-bridge",
+            "buildsystem": "simple",
+            "sources": [
+                {
+                    "type": "file",
+                    "path": "../bridge/classin-bridge.py"
+                },
+                {
+                    "type": "file",
+                    "path": "../bridge/screenbridge.py"
+                },
+                {
+                    "type": "file",
+                    "path": "../bridge/screenproxy.c"
+                }
+            ],
+            "build-commands": [
+                "install -d /app/bridge",
+                "install screenbridge.py classin-bridge.py screenproxy.c /app/bridge/",
+                "cc -shared -fPIC -O2 -o '/app/bridge/screenproxy.so' /app/bridge/screenproxy.c -ldl -lX11 -lxcb -lxcb-shm",
+                "rm -f /app/bridge/screenproxy.c"
+            ]
+        }
+    ]
+}
