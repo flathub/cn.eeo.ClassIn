@@ -1,0 +1,29 @@
+{
+    "name": "python3-gi",
+    "buildsystem": "meson",
+    "config-opts": [
+        "-Dtests=false",
+        "-Dpycairo=disabled"
+    ],
+    "sources": [
+        {
+            "type": "archive",
+            "url": "https://download.gnome.org/sources/pygobject/3.48/pygobject-3.48.2.tar.xz",
+            "sha256": "0794aeb4a9be31a092ac20621b5f54ec280f9185943d328b105cdae6298ad1a7"
+        }
+    ],
+    "modules": [
+        {
+            "name": "python3-dbus",
+            "buildsystem": "autotools",
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://dbus.freedesktop.org/releases/dbus-python/dbus-python-1.3.2.tar.gz",
+                    "sha256": "ad67819308618b5069537be237f8e68ca1c7fcc95ee4a121fe6845b1418248f8"
+                }
+            ]
+        }
+    ]
+}
+

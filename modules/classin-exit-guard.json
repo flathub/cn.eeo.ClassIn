@@ -1,0 +1,14 @@
+{
+    "name": "classin-exit-guard",
+    "buildsystem": "simple",
+    "sources": [
+        {
+            "type": "file",
+            "path": "../guard/classin_exit_guard.c"
+        }
+    ],
+    "build-commands": [
+        "install -d /app/lib",
+        "cc -shared -fPIC -O2 -o /app/lib/libClassInExitGuard.so classin_exit_guard.c -ldl"
+    ]
+}

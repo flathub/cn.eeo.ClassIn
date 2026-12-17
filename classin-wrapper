@@ -85,6 +85,39 @@ def setup_bridge():
                 except Exception as e:
                     sys.stderr.write(f"Warning: Failed to start classin-bridge.py: {e}\n")
 
+def _qt_has_guard_symbols() -> bool:
+    symbols = [
+        b"_ZNK7QObject6threadEv",
+        b"_ZN11QMetaObject16invokeMethodImplEP7QObjectPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeEPv",
+    ]
+    qt_lib = None
+    base_dir = "/app/extra/opt/apps/classin"
+    for root, _, files in os.walk(base_dir):
+        if "libQt5Core.so.5" in files:
+            qt_lib = os.path.join(root, "libQt5Core.so.5")
+            break
+    if not qt_lib or not os.path.isfile(qt_lib):
+        return False
+    try:
+        with open(qt_lib, "rb") as f:
+            data = f.read()
+        return all(sym in data and b"Qt_5" in data for sym in symbols)
+    except OSError:
+        return False
+
+def setup_exit_guard():
+    if os.environ.get("CLASSIN_EXIT_GUARD_DISABLE"):
+        return
+    guard_so = "/app/lib/libClassInExitGuard.so"
+    if not os.path.isfile(guard_so):
+        return
+    if not _qt_has_guard_symbols():
+        sys.stderr.write("Info: Qt5 guard symbols not found; skipping libClassInExitGuard.so.\n")
+        return
+    existing_preload = os.environ.get("LD_PRELOAD", "")
+    parts = [p for p in existing_preload.split(":") if p]
+    if guard_so not in parts:
+        os.environ["LD_PRELOAD"] = ":".join([guard_so] + parts)
 
 def main():
     # Check if executable exists after extraction (which should be done by Flatpak at install time)
@@ -98,6 +131,9 @@ def main():
     # Run the bridge
 
     setup_bridge()
+
+    # Run the exit guard
+    setup_exit_guard()
 
     cmd = [CLASSIN_APPRUN] + sys.argv[1:]
 
