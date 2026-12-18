@@ -1,0 +1,15 @@
+{
+  "name": "classin-compat-libs",
+  "buildsystem": "simple",
+  "sources": [
+    "../sources/compat-libs.json",
+    {
+      "type": "file",
+      "path": "../scripts/bundle-compat-libs.sh"
+    }
+  ],
+  "build-commands": [
+    "chmod +x ./bundle-compat-libs.sh",
+    "./bundle-compat-libs.sh"
+  ]
+}
