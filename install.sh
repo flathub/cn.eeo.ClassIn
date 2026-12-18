@@ -45,3 +45,86 @@ fi
 # Remove temp files
 rm -f control.tar.* data.tar.* debian-binary
 
+# Rewrite the run path of every dynamic ELF under /app/extra so libraries in
+# /app/lib take precedence over host paths. DT_RPATH is forced instead of
+# DT_RUNPATH so bundled libraries are searched before LD_LIBRARY_PATH.
+LIB_DIR="/app/lib"
+TARGET_DIR="/app/extra"
+
+PATCHELF_BIN=""
+if [[ -x /app/bin/patchelf ]]; then
+    PATCHELF_BIN="/app/bin/patchelf"
+elif command -v patchelf >/dev/null 2>&1; then
+    PATCHELF_BIN="$(command -v patchelf)"
+fi
+
+OD_BIN=""
+if command -v od >/dev/null 2>&1; then
+    OD_BIN="$(command -v od)"
+elif [[ -x /usr/bin/od ]]; then
+    OD_BIN="/usr/bin/od"
+fi
+
+if [[ -n "$PATCHELF_BIN" && -n "$OD_BIN" ]]; then
+    TMP_DIR="$(mktemp -d)"
+    trap 'rm -rf "$TMP_DIR"' EXIT
+
+    # Write candidate paths to a temporary file instead of using process
+    # substitution, avoiding /dev/fd errors in restricted sandboxes.
+    file_list="${TMP_DIR}/elf_files.list"
+    find "$TARGET_DIR" -type f -print0 > "$file_list"
+
+    echo "Updating ELF run paths in ${TARGET_DIR}..."
+    patched=0
+    while IFS= read -r -d '' file; do
+        # Skip non-ELF files.
+        magic="$("$OD_BIN" -An -tx1 -N4 "$file" 2>/dev/null | tr -d ' \n')"
+        [[ "$magic" == "7f454c46" ]] || continue
+
+        # Static executables have no dynamic section and need no run path.
+        if ! existing="$("$PATCHELF_BIN" --print-rpath "$file" 2>/dev/null)"; then
+            continue
+        fi
+
+        file_dir="$(dirname "$file")"
+        rel_lib="$(realpath --relative-to="$file_dir" "$LIB_DIR")"
+        if [[ "$rel_lib" == "." ]]; then
+            lib_entry='$ORIGIN'
+        else
+            lib_entry="\$ORIGIN/${rel_lib}"
+        fi
+
+        entries=('$ORIGIN' "$lib_entry")
+        if [[ -d "${LIB_DIR}/plugins" ]]; then
+            rel_plugins="$(realpath --relative-to="$file_dir" "${LIB_DIR}/plugins")"
+            if [[ "$rel_plugins" == "." ]]; then
+                entries+=('$ORIGIN')
+            else
+                entries+=("\$ORIGIN/${rel_plugins}")
+            fi
+        fi
+
+        # Preserve existing rpath entries while avoiding duplicates.
+        if [[ -n "$existing" ]]; then
+            IFS=':' read -r -a old_entries <<< "$existing"
+            entries+=("${old_entries[@]}")
+        fi
+
+        new_rpath=""
+        for entry in "${entries[@]}"; do
+            [[ -n "$entry" ]] || continue
+            case ":${new_rpath}:" in
+                *":${entry}:"*) ;;
+                *) new_rpath="${new_rpath:+${new_rpath}:}${entry}" ;;
+            esac
+        done
+
+        "$PATCHELF_BIN" --force-rpath --set-rpath "$new_rpath" "$file"
+        patched=$((patched + 1))
+    done < "$file_list"
+
+    echo "Updated run paths for ${patched} ELF files."
+else
+    echo "Warning: patchelf='${PATCHELF_BIN:-<missing>}' od='${OD_BIN:-<missing>}' PATH='$PATH'" >&2
+fi
+
