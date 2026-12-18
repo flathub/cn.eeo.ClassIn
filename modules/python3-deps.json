@@ -3,7 +3,8 @@
     "buildsystem": "meson",
     "config-opts": [
         "-Dtests=false",
-        "-Dpycairo=disabled"
+        "-Dpycairo=disabled",
+        "--libdir=/app/lib"
     ],
     "sources": [
         {
