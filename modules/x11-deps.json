@@ -1,6 +1,9 @@
 {
     "name": "xdotool",
     "buildsystem": "simple",
+    "config-opts": [
+        "--libdir=/app/lib"
+    ],
     "build-commands": [
         "make -j$FLATPAK_BUILDER_N_JOBS WITHOUT_RPATH_FIX=1 PREFIX=/app",
         "make docs",
@@ -121,4 +124,3 @@
         }
     ]
 }
-

@@ -4,9 +4,6 @@
     "runtime-version": "26.08",
     "sdk": "org.freedesktop.Sdk",
     "build-options": {
-        "config-opts": [
-            "--libdir=/app/lib"
-        ],
         "cflags": "-O2 -g",
         "cxxflags": "-O2 -g",
         "env": {

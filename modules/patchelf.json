@@ -1,11 +1,14 @@
 {
   "name": "patchelf",
-  "buildsystem": "autotools",
+  "buildsystem": "cmake-ninja",
+  "config-opts": [
+    "-DCMAKE_INSTALL_LIBDIR=/app/lib"
+  ],
   "sources": [
     {
-      "type": "archive",
-      "url": "https://github.com/NixOS/patchelf/releases/download/0.19.3/patchelf-0.19.3.tar.bz2",
-      "sha256": "20dbe23e9dbc4ad769078a867ad002c04297a069ff93c95fb72242dd55d4dd6f"
+      "type": "git",
+      "url": "https://github.com/NixOS/patchelf.git",
+      "commit": "2b4b49d36b62690860414dd127f567be4f1f3208"
     }
   ]
 }

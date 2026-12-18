@@ -9,6 +9,7 @@
     ],
     "build-commands": [
         "install -d /app/lib",
-        "cc -shared -fPIC -O2 -o /app/lib/libClassInExitGuard.so classin_exit_guard.c -ldl"
+        "cc -shared -fPIC -O2 -o /app/lib/libClassInExitGuard.so classin_exit_guard.c $CFLAGS -ldl",
+        "patchelf --remove-rpath /app/lib/libClassInExitGuard.so"
     ]
 }
