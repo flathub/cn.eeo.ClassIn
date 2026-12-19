@@ -57,7 +57,7 @@
         "../sources/onnxruntime-sources.json",
         {
           "type": "git",
-          "url": "https://github.com/intel/onnxruntime.git",
+          "url": "https://github.com/microsoft/onnxruntime.git",
           "commit": "fab30a46491a40f5e4c968b80e8a59acbbb91b53"
         }
       ]
