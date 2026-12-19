@@ -91,7 +91,7 @@ static void load_real_library(void) {
   }
   real_handle = open_real_library();
   if (!real_handle) {
-    fprintf(stderr, "classin-appimage-wrapper: could not load %s: %s\n",
+    fprintf(stderr, "classin-flatpak-wrapper: could not load %s: %s\n",
             ORT_REAL_SONAME, dlerror());
     return;
   }

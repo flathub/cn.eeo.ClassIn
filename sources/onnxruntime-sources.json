@@ -1,9 +1,15 @@
 [
   {
     "type": "archive",
-    "url": "https://github.com/abseil/abseil-cpp/archive/refs/tags/20220623.1.zip",
+    "url": "https://github.com/abseil/abseil-cpp/archive/refs/tags/20250814.0.zip",
     "dest": "cmake/_deps/abseil_cpp-src",
-    "sha256": "54707f411cb62a26a776dad5fd60829098c181700edcd022ea5c2ca49e9b7ef1"
+    "sha256": "b2bdcf6682d8cb53df365bcc5d6c318a22e55821d9978a10fdb61404c026daff"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/apple/coremltools/archive/refs/tags/9.0.zip",
+    "dest": "cmake/_deps/coremltools-src",
+    "sha256": "326b5ee99dae22fb294a40d04096174b1ee287f9193bd9fbeb23deae60a126c7"
   },
   {
     "type": "archive",
@@ -13,21 +19,27 @@
   },
   {
     "type": "archive",
-    "url": "https://github.com/HowardHinnant/date/archive/refs/tags/v2.4.1.zip",
+    "url": "https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.1.zip",
     "dest": "cmake/_deps/date-src",
-    "sha256": "9278d7568afdf6fb880f277d5e344f92c0531459f15643bc945849c2f209dab2"
+    "sha256": "f4300b96f7a304d4ef9bf6e0fa3ded72159f7f2d0f605bdde3e030a0dba7cf9f"
   },
   {
     "type": "archive",
-    "url": "https://github.com/dmlc/dlpack/archive/refs/tags/v0.6.zip",
+    "url": "https://github.com/dmlc/dlpack/archive/84d107bf416c6bab9ae68ad285876600d230490d.zip",
     "dest": "cmake/_deps/dlpack-src",
-    "sha256": "cb296b25f1ad5d52aa0efd7553e1aab17ab4561d1068b291fbe14d543d22f381"
+    "sha256": "a4539950e437dbd65945d15ccf73308bce459359f0a18b154e2a89964a9ba557"
   },
   {
     "type": "archive",
-    "url": "https://github.com/google/flatbuffers/archive/refs/tags/v1.12.0.zip",
+    "url": "https://github.com/eigen-mirror/eigen/archive/bc3b39870ecb690a623a3f49149a358b95c5781d/eigen-bc3b39870ecb690a623a3f49149a358b95c5781d.zip",
+    "dest": "cmake/_deps/eigen-src",
+    "sha256": "851549d5c28971ba2ed322e764f3c05929235d37187caa252f0019e9755c6b89"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/google/flatbuffers/archive/refs/tags/v23.5.26.zip",
     "dest": "cmake/_deps/flatbuffers-src",
-    "sha256": "4b8b21adbfe8a74b90604161afcf87c125a26b86c99327e7a04525080606536c"
+    "sha256": "57bd580c0772fd1a726c34ab8bf05325293bc5f9c165060a898afa1feeeb95e1"
   },
   {
     "type": "archive",
@@ -43,75 +55,105 @@
   },
   {
     "type": "archive",
-    "url": "https://github.com/google/benchmark/archive/refs/tags/v1.7.0.zip",
+    "url": "https://github.com/google/benchmark/archive/refs/tags/v1.9.5.zip",
     "dest": "cmake/_deps/google_benchmark-src",
-    "sha256": "e0e6a0f2a5e8971198e5d382507bfe8e4be504797d75bb7aec44b5ea368fa100"
+    "sha256": "68c9c65cee4864db42c3af9ff5b5cfa32ce1b01d9653136c5f4ff96e18a9b8f2"
   },
   {
     "type": "archive",
-    "url": "https://github.com/google/nsync/archive/refs/tags/1.23.0.zip",
-    "dest": "cmake/_deps/google_nsync-src",
-    "sha256": "f0798b4ab5705641c0f8d3dc7feed0451b4c7c294f23ebd4439079a212045d67"
-  },
-  {
-    "type": "archive",
-    "url": "https://github.com/google/googletest/archive/519beb0e52c842729b4b53731d27c0e0c32ab4a2.zip",
+    "url": "https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip",
     "dest": "cmake/_deps/googletest-src",
-    "sha256": "54ae4f5730d8aa7c36a684ffdc28a155c41910f0853ac424ecd3157778829ba3"
+    "sha256": "40d4ec942217dcc84a9ebe2a68584ada7d4a33a8ee958755763278ea1c5e18ff"
   },
   {
     "type": "archive",
-    "url": "https://github.com/google/XNNPACK/archive/003c580e696a774afdc984996ee909b7c8d8128c.zip",
+    "url": "https://github.com/google/XNNPACK/archive/3cf85e705098622d59056dcb8f5f963ea7bb0a00.zip",
     "dest": "cmake/_deps/googlexnnpack-src",
-    "sha256": "32fadc91d9d7d624223b3c4091b66509d3215d1ff6a47ef086cc0809b4978b20"
+    "sha256": "e4af7bc17f1e0bce0e83098af24c3c3c2ade70351c2e29318aff1404a8974544"
   },
   {
     "type": "archive",
-    "url": "https://github.com/nlohmann/json/archive/refs/tags/v3.10.5.zip",
-    "dest": "cmake/_deps/nlohmann_json-src",
-    "sha256": "ea4b0084709fb934f92ca0a68669daa0fe6f2a2c6400bf353454993a834bb0bb"
+    "url": "https://github.com/nlohmann/json/archive/refs/tags/v3.11.3.zip",
+    "dest": "cmake/_deps/json-src",
+    "sha256": "04022b05d806eb5ff73023c280b68697d12b93e1b7267a0b22a1a39ec7578069"
   },
   {
     "type": "archive",
-    "url": "https://github.com/microsoft/GSL/archive/refs/tags/v4.0.0.zip",
-    "dest": "cmake/_deps/gsl-src",
-    "sha256": "eb91fcb10a6aa5ccb1d224e07a56c8ecffe9a1bb601fa1848276ec46a2200bfb"
+    "url": "https://github.com/microsoft/GSL/archive/refs/tags/v4.2.1.zip",
+    "dest": "cmake/_deps/microsoft_gsl-src",
+    "sha256": "c9291d95f5f6e5c561990d06a589b01d89e553d0f366f0ce723dd1788e7a6076"
   },
   {
     "type": "archive",
-    "url": "https://github.com/microsoft/wil/archive/5f4caba4e7a9017816e47becdd918fcc872039ba.zip",
+    "url": "https://github.com/microsoft/wil/archive/refs/tags/v1.0.250325.1.zip",
     "dest": "cmake/_deps/microsoft_wil-src",
-    "sha256": "e6193cc2910d66ce94e373ad37d60bf434a40144e36cd91e2c4fc75fb01896e7"
+    "sha256": "48f7fdc3c7d0b284efae783c1266836b61b63fd0c94749098a60dc8ec78b0725"
   },
   {
     "type": "archive",
-    "url": "https://github.com/microsoft/mimalloc/archive/refs/tags/v2.0.3.zip",
+    "url": "https://github.com/microsoft/mimalloc/archive/refs/tags/v2.1.1.zip",
     "dest": "cmake/_deps/mimalloc-src",
-    "sha256": "8e5f0b74fdafab09e8853415700a9ade4d62d5f56cd43f54adf02580ceda86c1"
+    "sha256": "23b1bffb2eff57b1e3cb8edc9410d448db2bb43400206a151e107dcabcad773a"
   },
   {
     "type": "archive",
-    "url": "https://github.com/boostorg/mp11/archive/refs/tags/boost-1.79.0.zip",
+    "url": "https://github.com/boostorg/mp11/archive/refs/tags/boost-1.82.0.zip",
     "dest": "cmake/_deps/mp11-src",
-    "sha256": "ed04f5d8b30cad7fc16d0e4c9f670c6df10b01845315fad696015c4e5e5e9cc8"
+    "sha256": "81431bdc44c439a324e02c07ed067f8f556419fd86f2d8b486ff568df6aac899"
   },
   {
     "type": "archive",
-    "url": "https://github.com/onnx/onnx/archive/refs/tags/v1.13.0.zip",
+    "url": "https://github.com/onnx/onnx/archive/refs/tags/v1.23.2.zip",
     "dest": "cmake/_deps/onnx-src",
-    "sha256": "e7bc9a44ce91953e15f56090c3df3b238a692bf6e81d93efd13f1bfee3d801a1"
+    "sha256": "8e1d61e61314c15fcb5a0b2ee512e7113428a47b4e7f0e525e22e9300981f938"
   },
   {
     "type": "archive",
-    "url": "https://github.com/onnx/onnx-tensorrt/archive/369d6676423c2a6dbf4a5665c4b5010240d99d3c.zip",
+    "url": "https://github.com/onnx/onnx-tensorrt/archive/d5dce67db7c2e64b07e055571f5ec06f7f254de2.zip",
     "dest": "cmake/_deps/onnx_tensorrt-src",
-    "sha256": "003f2b11b8630ecf89ceb04bc963a87f4550677942ecf90f059891993c14abb8"
+    "sha256": "5b5c8ea250104d7f21c2f6ebf3c7f69cbcd9201960a69ad1b9019789d306f437"
   },
   {
     "type": "archive",
-    "url": "https://github.com/protocolbuffers/protobuf/archive/refs/tags/v3.20.2.zip",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protobuf-33.6.tar.gz",
     "dest": "cmake/_deps/protobuf-src",
-    "sha256": "d562030d993451e6cafe84a2a063bac33a34bc652911f9679c196b29b1d164d9"
+    "sha256": "16498d7dc7967e9b100632138babd4b86b61592beeccdd556f67539d9c231355"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protoc-33.6-win64.zip",
+    "dest": "cmake/_deps/protoc_win64-src",
+    "sha256": "96a83b8ee942f1046f079c43657cc09fd41f37a4e349ddb0e8ba5064c48bb5ff"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protoc-33.6-win32.zip",
+    "dest": "cmake/_deps/protoc_win32-src",
+    "sha256": "ec12ba1435a60907ddfab91d249a129783893078c5f1832fc6ed2996795e570a"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protoc-33.6-linux-x86_64.zip",
+    "dest": "cmake/_deps/protoc_linux_x64-src",
+    "sha256": "9c49962391ff8b5754342509efc3885db91dfe11a358e1e98c9a71518f0ad199"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protoc-33.6-linux-x86_32.zip",
+    "dest": "cmake/_deps/protoc_linux_x86-src",
+    "sha256": "09d581cf7c6e68a22abae1b8fd58a0d5c0bdbbf57fb874250267103bb5e670c9"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protoc-33.6-linux-aarch_64.zip",
+    "dest": "cmake/_deps/protoc_linux_aarch64-src",
+    "sha256": "4016cd2ad24c6a2405332a2ef7e04b719240e40d811587c6a1c4bbe514cd668c"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v33.6/protoc-33.6-osx-universal_binary.zip",
+    "dest": "cmake/_deps/protoc_mac_universal-src",
+    "sha256": "988cbd03f38013ee833c6a12544a965739345924735d45fc2f0ba96c5973fce6"
   },
   {
     "type": "archive",
@@ -121,33 +163,33 @@
   },
   {
     "type": "archive",
-    "url": "https://github.com/Maratyszcza/pthreadpool/archive/1787867f6183f056420e532eec640cba25efafea.zip",
+    "url": "https://github.com/google/pthreadpool/archive/dcc9f28589066af0dbd4555579281230abbf74dd.zip",
     "dest": "cmake/_deps/pthreadpool-src",
-    "sha256": "ec47d402b43ad763b2a33727f2459144397e8c4f1f4fae9b064576240c562557"
+    "sha256": "b193fcb18abf0d5bdb989968ccd8e274ae0ce8d89b0f1a61763582fb716b259c"
   },
   {
     "type": "archive",
-    "url": "https://github.com/pybind/pybind11/archive/refs/tags/v2.10.1.zip",
+    "url": "https://github.com/pybind/pybind11/archive/refs/tags/v3.0.2.zip",
     "dest": "cmake/_deps/pybind11-src",
-    "sha256": "fcf94065efcfd0a7a828bacf118fa11c43f6390d0c805e3e6342ac119f2e9976"
+    "sha256": "e3754d16ea536bdc968ce1464fa822e198a1217881d31bd9bf3d287fed2bbf4c"
   },
   {
     "type": "archive",
-    "url": "https://github.com/pytorch/cpuinfo/archive/5916273f79a21551890fd3d56fc5375a78d1598d.zip",
+    "url": "https://github.com/pytorch/cpuinfo/archive/66ee79c038d70dad9f08705b2c9b3e58f6d8f512.zip",
     "dest": "cmake/_deps/pytorch_cpuinfo-src",
-    "sha256": "2a160c527d3c58085ce260f34f9e2b161adc009b34186a2baf24e74376e89e6d"
+    "sha256": "b93044263ee072e9be3577bda52f48d5a4dd9fcb80091529471c8d2bfe59219d"
   },
   {
     "type": "archive",
-    "url": "https://github.com/google/re2/archive/refs/tags/2022-06-01.zip",
+    "url": "https://github.com/google/re2/archive/refs/tags/2024-07-02.zip",
     "dest": "cmake/_deps/re2-src",
-    "sha256": "9f3b65f2e0c78253fcfdfce1754172b0f97ffdb643ee5fd67f0185acf91a3f28"
+    "sha256": "a835fe55fbdcd8e80f38584ab22d0840662c67f2feb36bd679402da9641dc71e"
   },
   {
     "type": "archive",
-    "url": "https://github.com/dcleblanc/SafeInt/archive/ff15c6ada150a5018c5ef2172401cb4529eac9c0.zip",
+    "url": "https://github.com/dcleblanc/SafeInt/archive/refs/tags/3.0.28.zip",
     "dest": "cmake/_deps/safeint-src",
-    "sha256": "f5c50f35aed63c9ddab90cb74be31e2ef0d9377452df0265546e8a8afe7d5f2f"
+    "sha256": "3ffbd9a2fdff45da77da3e7269e9aa512ea43bed5c38ce8fd8f3d1068a032c3f"
   },
   {
     "type": "archive",
@@ -157,44 +199,75 @@
   },
   {
     "type": "archive",
-    "url": "https://github.com/NVIDIA/cutlass/archive/refs/tags/v2.11.0.zip",
+    "url": "https://github.com/NVIDIA/cutlass/archive/refs/tags/v4.7.0.zip",
     "dest": "cmake/_deps/cutlass-src",
-    "sha256": "1015e528202eed3affe3f90fed666b8b5767996abdb3367e76510ad67179b2ed"
+    "sha256": "e88f72932f830ee40cb46d398319336e4e9f6dfc235de4b7844be712cf4e6ab4"
   },
   {
     "type": "archive",
-    "url": "https://github.com/openssl/openssl/archive/refs/tags/openssl-3.0.7.zip",
-    "dest": "cmake/_deps/openssl-src",
-    "sha256": "fcb37203c6bf7376cfd3aeb0be057937b7611e998b6c0d664abde928c8af3eb7"
+    "url": "https://github.com/deepseek-ai/DeepGEMM/archive/559d79fb6994a58b8a15b4b93bf13ccc16edf247.tar.gz",
+    "dest": "cmake/_deps/deep_gemm-src",
+    "sha256": "8a6c67b6f74d4a3a242c4dad7714d147797b2ecc5d55c52925bbdf6155207d2c"
   },
   {
     "type": "archive",
-    "url": "https://github.com/Tencent/rapidjson/archive/refs/tags/v1.1.0.zip",
-    "dest": "cmake/_deps/rapidjson-src",
-    "sha256": "8e00c38829d6785a2dfb951bb87c6974fa07dfe488aa5b25deec4b8bc0f6a3ab"
+    "url": "https://github.com/microsoft/onnxruntime-extensions/archive/c24b7bab0c12f53da76d0c31b03b9f0f8ec8f3b4.zip",
+    "dest": "cmake/_deps/extensions-src",
+    "sha256": "d0af92533f33344ef7291d18b2cb3300d512650e710f2eaff540519a6a6a2d65"
   },
   {
     "type": "archive",
-    "url": "https://github.com/boostorg/boost/archive/refs/tags/boost-1.81.0.zip",
-    "dest": "cmake/_deps/boost-src",
-    "sha256": "17b84e5688ddfcb1f2112ba6d6ea256468eeab9218f584344b6f297506e847b3"
+    "url": "https://github.com/microsoft/DirectX-Headers/archive/refs/tags/v1.613.1.zip",
+    "dest": "cmake/_deps/directx_headers-src",
+    "sha256": "c356d242e63f6c8e6fa8dec01f7d526b172621f0f6687611239f772095842e4c"
   },
   {
     "type": "archive",
-    "url": "https://github.com/libb64/libb64/archive/refs/tags/v2.0.0.1.zip",
-    "dest": "cmake/_deps/b64-src",
-    "sha256": "0c3d3d37a025785efbb7ea95aa7960c666c6f47e70270c45722cf1e6be2ebf86"
+    "url": "https://github.com/NVIDIA/cudnn-frontend/archive/refs/tags/v1.27.0.zip",
+    "dest": "cmake/_deps/cudnn_frontend-src",
+    "sha256": "0190120bfc8b1f8288c19beffa5a21af643650d6f65e8bad89ab5d7ed74f4273"
   },
   {
     "type": "archive",
-    "url": "https://sourceforge.net/projects/pthreads4w/files/pthreads4w-code-v3.0.0.zip",
-    "dest": "cmake/_deps/pthread-src",
-    "sha256": "b81136effb7185c77601fe2e0e6ac19bd996912e4814cebdd3010b0fac9e259b"
+    "url": "https://github.com/google/dawn/archive/refs/tags/v20261013.193955.zip",
+    "dest": "cmake/_deps/dawn-src",
+    "sha256": "7af309bdf71a56bf6b34dd3a7d8eb805c2fb8477afd0f46e3c637dd14055a507"
+  },
+  {
+    "type": "file",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.721.3-preview/microsoft.direct3d.d3d12.1.721.3-preview.nupkg",
+    "dest": "cmake/_deps/dawn_agility_sdk-src",
+    "dest-filename": "Microsoft.Direct3D.D3D12.1.721.3-preview.nupkg",
+    "sha256": "0131bce1e4bace3fc08c03018c29a09ede2570b263721c6449b0ec75762ab22d"
   },
   {
     "type": "archive",
-    "url": "https://github.com/triton-inference-server/server/archive/refs/tags/v2.28.0.zip",
-    "dest": "cmake/_deps/triton-src",
-    "sha256": "ddda8f7f6a51534095eee5a237ddb22c59432752c3d67bf7cc9581260415286d"
+    "url": "https://github.com/ARM-software/kleidiai/archive/refs/tags/v1.30.0.tar.gz",
+    "dest": "cmake/_deps/kleidiai-src",
+    "sha256": "a5b3a7195b5302d3d68a067e19db63e663f9dfc8d19b46bd5253a68a7b8f1247"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/qualcomm/kleidiai/archive/2f10c9a8d32f81ffeeb6d4885a29cc35d2b0da87.zip",
+    "dest": "cmake/_deps/kleidiai-qmx-src",
+    "sha256": "ee43dee0fac9a641f87285fa357c5db3849aa7a4955e86f6818390313e610e5e"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/microsoft/cpp_client_telemetry/archive/refs/tags/v3.10.309.1.zip",
+    "dest": "cmake/_deps/cpp_client_telemetry-src",
+    "sha256": "f8a55e30414cf40efd4fa6e211e895fab135735e6f2772edb5a4cca92e46a5ce"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/curl/curl/releases/download/curl-8_21_0/curl-8.21.0.tar.xz",
+    "dest": "cmake/_deps/curl-src",
+    "sha256": "aa1b66a70eace83dc624508745646c08ae561de512ab403adffb93ac87fc72e6"
+  },
+  {
+    "type": "archive",
+    "url": "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2",
+    "dest": "cmake/_deps/mbedtls-src",
+    "sha256": "a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6"
   }
 ]

@@ -24,7 +24,7 @@
     {
       "type": "file",
       "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/refs/heads/master/sources/onnxruntime.json",
-      "sha256": "90b01f5da8346147193cace96b3f8cf4bca8b78ee17d8d150fcd8e214136c211",
+      "sha256": "8abe924e6b8c36dbc964768747823eaf7cb512111dd0ffc5ed2e4ae8ed32ced0",
       "x-checker-data": {
         "type": "json",
         "url": "https://api.github.com/repos/imngkhang/classin-appimage-wrapper/commits/master",
@@ -42,47 +42,23 @@
   "modules": [
     {
       "name": "onnxruntime",
-      "buildsystem": "cmake",
+      "buildsystem": "cmake-ninja",
       "subdir": "cmake",
-      "build-options": {
-        "append-path": "/usr/lib/sdk/llvm22/bin",
-        "prepend-ld-library-path": "/usr/lib/sdk/llvm22/lib",
-        "cflags": "-O2 -g -Wno-error -Wno-unknown-warning-option",
-        "cxxflags": "-O2 -g -include cstdint -Wno-error -Wno-deprecated-declarations -Wno-unknown-warning-option",
-        "ldflags": "-fuse-ld=lld"
-      },
       "config-opts": [
         "-DCMAKE_INSTALL_LIBDIR=/app/lib",
         "-DCMAKE_BUILD_TYPE=Release",
-        "-DCMAKE_C_COMPILER=clang",
-        "-DCMAKE_CXX_COMPILER=clang++",
-        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
-        "-DCMAKE_COMPILE_WARNING_AS_ERROR=OFF",
-        "-DCMAKE_CXX_STANDARD=17",
-        "-DCMAKE_PROJECT_INCLUDE=/run/build/onnxruntime/patch_flatbuffers.cmake",
         "-Donnxruntime_BUILD_BENCHMARKS=OFF",
         "-Donnxruntime_USE_TELEMETRY=OFF",
         "-Donnxruntime_BUILD_SHARED_LIB=ON",
         "-Donnxruntime_BUILD_UNIT_TESTS=OFF",
-        "-Donnxruntime_ENABLE_PYTHON=OFF",
-        "-Donnxruntime_USE_FULL_PROTOBUF=OFF",
-        "-Donnxruntime_DISABLE_CONTRIB_OPS=OFF",
-        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
-        "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER",
-        "-DCMAKE_POLICY_DEFAULT_CMP0169=OLD",
-        "-DCMAKE_POLICY_DEFAULT_CMP0170=OLD"
+        "-Donnxruntime_ENABLE_PYTHON=OFF"
       ],
       "sources": [
         "../sources/onnxruntime-sources.json",
         {
           "type": "git",
           "url": "https://github.com/intel/onnxruntime.git",
-          "commit": "c57cf374b67f72575546d7b4c69a1af4972e2b54"
-        },
-        {
-          "type": "inline",
-          "dest-filename": "patch_flatbuffers.cmake",
-          "contents": "function(do_patch_deps)\n  set(FB_HEADER \"${CMAKE_BINARY_DIR}/_deps/flatbuffers-src/include/flatbuffers/flatbuffers.h\")\n  if(EXISTS \"${FB_HEADER}\")\n    message(STATUS \"Patching flatbuffers.h for Clang 22...\")\n    file(READ \"${FB_HEADER}\" CONTENT)\n    string(REPLACE \"buf_ = other.buf_;\" \"buf_ = std::move(other.buf_);\" CONTENT \"${CONTENT}\")\n    file(WRITE \"${FB_HEADER}\" \"${CONTENT}\")\n  endif()\nendfunction()\n\ncmake_language(DEFER DIRECTORY \"${CMAKE_SOURCE_DIR}\" CALL do_patch_deps)\n"
+          "commit": "fab30a46491a40f5e4c968b80e8a59acbbb91b53"
         }
       ]
     }
