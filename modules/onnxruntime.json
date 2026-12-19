@@ -42,13 +42,13 @@
   "modules": [
     {
       "name": "onnxruntime",
-      "buildsystem": "cmake-ninja",
+      "buildsystem": "cmake",
       "subdir": "cmake",
       "build-options": {
         "append-path": "/usr/lib/sdk/llvm22/bin",
         "prepend-ld-library-path": "/usr/lib/sdk/llvm22/lib",
-        "cflags": "-O2 -g -Wno-error",
-        "cxxflags": "-O2 -g -include cstdint -Wno-error -Wno-deprecated-declarations -Wno-enum-constexpr-conversion",
+        "cflags": "-O2 -g -Wno-error -Wno-unknown-warning-option",
+        "cxxflags": "-O2 -g -include cstdint -Wno-error -Wno-deprecated-declarations -Wno-unknown-warning-option",
         "ldflags": "-fuse-ld=lld"
       },
       "config-opts": [
@@ -57,7 +57,11 @@
         "-DCMAKE_C_COMPILER=clang",
         "-DCMAKE_CXX_COMPILER=clang++",
         "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
-        "-DCOMPILE_WARNING_AS_ERROR=OFF",
+        "-DCMAKE_COMPILE_WARNING_AS_ERROR=OFF",
+        "-DCMAKE_CXX_STANDARD=17",
+        "-DCMAKE_PROJECT_INCLUDE=/run/build/onnxruntime/patch_flatbuffers.cmake",
+        "-Donnxruntime_BUILD_BENCHMARKS=OFF",
+        "-Donnxruntime_USE_TELEMETRY=OFF",
         "-Donnxruntime_BUILD_SHARED_LIB=ON",
         "-Donnxruntime_BUILD_UNIT_TESTS=OFF",
         "-Donnxruntime_ENABLE_PYTHON=OFF",
@@ -66,7 +70,7 @@
         "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
         "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER",
         "-DCMAKE_POLICY_DEFAULT_CMP0169=OLD",
-        "-DCMAKE_POLICY_DEFAULT_CMP0170=OLD",
+        "-DCMAKE_POLICY_DEFAULT_CMP0170=OLD"
       ],
       "sources": [
         "../sources/onnxruntime-sources.json",
@@ -74,6 +78,11 @@
           "type": "git",
           "url": "https://github.com/intel/onnxruntime.git",
           "commit": "c57cf374b67f72575546d7b4c69a1af4972e2b54"
+        },
+        {
+          "type": "inline",
+          "dest-filename": "patch_flatbuffers.cmake",
+          "contents": "function(do_patch_deps)\n  set(FB_HEADER \"${CMAKE_BINARY_DIR}/_deps/flatbuffers-src/include/flatbuffers/flatbuffers.h\")\n  if(EXISTS \"${FB_HEADER}\")\n    message(STATUS \"Patching flatbuffers.h for Clang 22...\")\n    file(READ \"${FB_HEADER}\" CONTENT)\n    string(REPLACE \"buf_ = other.buf_;\" \"buf_ = std::move(other.buf_);\" CONTENT \"${CONTENT}\")\n    file(WRITE \"${FB_HEADER}\" \"${CONTENT}\")\n  endif()\nendfunction()\n\ncmake_language(DEFER DIRECTORY \"${CMAKE_SOURCE_DIR}\" CALL do_patch_deps)\n"
         }
       ]
     }

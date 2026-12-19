@@ -1,7 +1,8 @@
 {
   "name": "patchelf",
-  "buildsystem": "cmake-ninja",
+  "buildsystem": "cmake",
   "config-opts": [
+    "-DCMAKE_BUILD_TYPE=Release",
     "-DCMAKE_INSTALL_LIBDIR=/app/lib"
   ],
   "sources": [
