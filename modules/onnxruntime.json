@@ -64,7 +64,9 @@
         "-Donnxruntime_USE_FULL_PROTOBUF=OFF",
         "-Donnxruntime_DISABLE_CONTRIB_OPS=OFF",
         "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
-        "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER"
+        "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER",
+        "-DCMAKE_POLICY_DEFAULT_CMP0169=OLD",
+        "-DCMAKE_POLICY_DEFAULT_CMP0170=OLD",
       ],
       "sources": [
         "../sources/onnxruntime-sources.json",
