@@ -1,0 +1,66 @@
+{
+  "name": "onnxruntime-compat-shim",
+  "buildsystem": "simple",
+  "sources": [
+    {
+      "type": "file",
+      "path": "../ort/ort_compat_shim.c"
+    },
+    {
+      "type": "file",
+      "path": "../scripts/bundle-onnxruntime.sh"
+    },
+    {
+      "type": "file",
+      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/refs/heads/master/ort/ort_compat.map",
+      "sha256": "71ad5143fc103f970321460b5df495ea35325571801228397cfadfa05b93af09",
+      "x-checker-data": {
+        "type": "json",
+        "url": "https://api.github.com/repos/imngkhang/classin-appimage-wrapper/commits/master",
+        "version-query": ".sha",
+        "timestamp-query": ".commit.committer.date"
+      }
+    },
+    {
+      "type": "file",
+      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/refs/heads/master/sources/onnxruntime.json",
+      "sha256": "8abe924e6b8c36dbc964768747823eaf7cb512111dd0ffc5ed2e4ae8ed32ced0",
+      "x-checker-data": {
+        "type": "json",
+        "url": "https://api.github.com/repos/imngkhang/classin-appimage-wrapper/commits/master",
+        "version-query": ".sha",
+        "timestamp-query": ".commit.committer.date"
+      }
+    }
+  ],
+  "build-commands": [
+    "install -d /app/lib",
+    "install -d /app/share/ort",
+    "chmod +x bundle-onnxruntime.sh",
+    "./bundle-onnxruntime.sh"
+  ],
+  "modules": [
+    {
+      "name": "onnxruntime",
+      "buildsystem": "cmake-ninja",
+      "subdir": "cmake",
+      "config-opts": [
+        "-DCMAKE_INSTALL_LIBDIR=/app/lib",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-Donnxruntime_BUILD_BENCHMARKS=OFF",
+        "-Donnxruntime_USE_TELEMETRY=OFF",
+        "-Donnxruntime_BUILD_SHARED_LIB=ON",
+        "-Donnxruntime_BUILD_UNIT_TESTS=OFF",
+        "-Donnxruntime_ENABLE_PYTHON=OFF"
+      ],
+      "sources": [
+        "../sources/onnxruntime-sources.json",
+        {
+          "type": "git",
+          "url": "https://github.com/microsoft/onnxruntime.git",
+          "commit": "fab30a46491a40f5e4c968b80e8a59acbbb91b53"
+        }
+      ]
+    }
+  ]
+}

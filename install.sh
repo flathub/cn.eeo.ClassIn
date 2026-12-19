@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # Copyright (C) 2026 imngkhang
 #
@@ -12,99 +13,98 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <https://www.fsf.org/licenses/>.
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# Here we will extract the ClassIn .deb package.
-cd /app/extra
-DEB_FILE=""
-if [ -f classin-amd64.deb ]; then
-    DEB_FILE="classin-amd64.deb"
-elif [ -f classin-arm64.deb ]; then
-    DEB_FILE="classin-arm64.deb"
-fi
+EXTRA_DIR="/app/extra"
+ORIG_LIB_DIR="/app/lib"
+ORT_JSON="/app/share/ort/onnxruntime.json"
 
-if [ -n "$DEB_FILE" ]; then
-    echo "Extracting $DEB_FILE..."
-    ar x "$DEB_FILE"
-    rm -f "$DEB_FILE"
-else
-    echo "Error: No .deb file found in /app/extra!" >&2
+die() {
+    echo "Error: $*" >&2
     exit 1
-fi
+}
 
-# Clean up old extraction to prevent conflict/bloat on updates
-rm -rf /app/extra/opt
+find_tool() {
+    local name="$1" fallback="$2"
+    if [[ -x "$fallback" ]]; then
+        printf '%s\n' "$fallback"
+    elif command -v "$name" >/dev/null 2>&1; then
+        command -v "$name"
+    fi
+}
 
-if [ -f data.tar.xz ]; then
-    tar -xf data.tar.xz 
-elif [ -f data.tar.zst ]; then
-    tar --zstd -xf data.tar.zst 
-elif [ -f data.tar.gz ]; then
-    tar -xf data.tar.gz 
-fi
-# Remove temp files
-rm -f control.tar.* data.tar.* debian-binary
+relative_origin_entry() {
+    local from_dir="$1" to_dir="$2" rel
+    rel="$(realpath --relative-to="$from_dir" "$to_dir")"
+    if [[ "$rel" == "." ]]; then
+        printf '$ORIGIN\n'
+    else
+        printf '$ORIGIN/%s\n' "$rel"
+    fi
+}
 
-# Rewrite the run path of every dynamic ELF under /app/extra so libraries in
-# /app/lib take precedence over host paths. DT_RPATH is forced instead of
-# DT_RUNPATH so bundled libraries are searched before LD_LIBRARY_PATH.
-LIB_DIR="/app/lib"
-TARGET_DIR="/app/extra"
+extract_deb() {
+    local deb_file=""
+    cd "$EXTRA_DIR"
 
-PATCHELF_BIN=""
-if [[ -x /app/bin/patchelf ]]; then
-    PATCHELF_BIN="/app/bin/patchelf"
-elif command -v patchelf >/dev/null 2>&1; then
-    PATCHELF_BIN="$(command -v patchelf)"
-fi
+    if [[ -f classin-amd64.deb ]]; then
+        deb_file="classin-amd64.deb"
+    elif [[ -f classin-arm64.deb ]]; then
+        deb_file="classin-arm64.deb"
+    else
+        die "No .deb file found in ${EXTRA_DIR}!"
+    fi
 
-OD_BIN=""
-if command -v od >/dev/null 2>&1; then
-    OD_BIN="$(command -v od)"
-elif [[ -x /usr/bin/od ]]; then
-    OD_BIN="/usr/bin/od"
-fi
+    echo "Extracting ${deb_file}..."
+    ar x "$deb_file"
+    rm -f "$deb_file"
 
-if [[ -n "$PATCHELF_BIN" && -n "$OD_BIN" ]]; then
-    TMP_DIR="$(mktemp -d)"
-    trap 'rm -rf "$TMP_DIR"' EXIT
+    # Clean up old extraction to prevent conflict/bloat on updates.
+    rm -rf "${EXTRA_DIR}/opt"
 
-    # Write candidate paths to a temporary file instead of using process
-    # substitution, avoiding /dev/fd errors in restricted sandboxes.
-    file_list="${TMP_DIR}/elf_files.list"
-    find "$TARGET_DIR" -type f -print0 > "$file_list"
+    if [[ -f data.tar.xz ]]; then
+        tar -xf data.tar.xz
+    elif [[ -f data.tar.zst ]]; then
+        tar --zstd -xf data.tar.zst
+    elif [[ -f data.tar.gz ]]; then
+        tar -xf data.tar.gz
+    fi
 
-    echo "Updating ELF run paths in ${TARGET_DIR}..."
-    patched=0
+    rm -f control.tar.* data.tar.* debian-binary
+}
+
+patch_elf_rpaths() {
+    local patchelf_bin od_bin tmp_dir file_list file magic existing file_dir entry new_rpath patched=0
+    local -a entries old_entries
+
+    patchelf_bin="$(find_tool patchelf /app/bin/patchelf)"
+    od_bin="$(find_tool od /usr/bin/od)"
+
+    if [[ -z "$patchelf_bin" || -z "$od_bin" ]]; then
+        echo "Warning: patchelf='${patchelf_bin:-<missing>}' od='${od_bin:-<missing>}' PATH='$PATH'" >&2
+        return 0
+    fi
+
+    tmp_dir="$(mktemp -d)"
+    trap 'rm -rf "$tmp_dir"' RETURN
+
+    # Write candidate paths to a temp file to avoid /dev/fd issues in restricted sandboxes.
+    file_list="${tmp_dir}/elf_files.list"
+    find "$EXTRA_DIR" -type f -print0 > "$file_list"
+
+    echo "Updating ELF run paths in ${EXTRA_DIR}..."
     while IFS= read -r -d '' file; do
-        # Skip non-ELF files.
-        magic="$("$OD_BIN" -An -tx1 -N4 "$file" 2>/dev/null | tr -d ' \n')"
+        magic="$("$od_bin" -An -tx1 -N4 "$file" 2>/dev/null | tr -d ' \n')"
         [[ "$magic" == "7f454c46" ]] || continue
 
-        # Static executables have no dynamic section and need no run path.
-        if ! existing="$("$PATCHELF_BIN" --print-rpath "$file" 2>/dev/null)"; then
-            continue
-        fi
-
+        existing="$("$patchelf_bin" --print-rpath "$file" 2>/dev/null)" || continue
         file_dir="$(dirname "$file")"
-        rel_lib="$(realpath --relative-to="$file_dir" "$LIB_DIR")"
-        if [[ "$rel_lib" == "." ]]; then
-            lib_entry='$ORIGIN'
-        else
-            lib_entry="\$ORIGIN/${rel_lib}"
+
+        entries=("$ORIGIN" "$(relative_origin_entry "$file_dir" "$ORIG_LIB_DIR")")
+        if [[ -d "${ORIG_LIB_DIR}/plugins" ]]; then
+            entries+=("$(relative_origin_entry "$file_dir" "${ORIG_LIB_DIR}/plugins")")
         fi
 
-        entries=('$ORIGIN' "$lib_entry")
-        if [[ -d "${LIB_DIR}/plugins" ]]; then
-            rel_plugins="$(realpath --relative-to="$file_dir" "${LIB_DIR}/plugins")"
-            if [[ "$rel_plugins" == "." ]]; then
-                entries+=('$ORIGIN')
-            else
-                entries+=("\$ORIGIN/${rel_plugins}")
-            fi
-        fi
-
-        # Preserve existing rpath entries while avoiding duplicates.
         if [[ -n "$existing" ]]; then
             IFS=':' read -r -a old_entries <<< "$existing"
             entries+=("${old_entries[@]}")
@@ -119,12 +119,53 @@ if [[ -n "$PATCHELF_BIN" && -n "$OD_BIN" ]]; then
             esac
         done
 
-        "$PATCHELF_BIN" --force-rpath --set-rpath "$new_rpath" "$file"
+        "$patchelf_bin" --force-rpath --set-rpath "$new_rpath" "$file"
         patched=$((patched + 1))
     done < "$file_list"
 
     echo "Updated run paths for ${patched} ELF files."
-else
-    echo "Warning: patchelf='${PATCHELF_BIN:-<missing>}' od='${OD_BIN:-<missing>}' PATH='$PATH'" >&2
-fi
+}
 
+replace_onnx_runtime() {
+    local classin_lib_dir="${EXTRA_DIR}/opt/apps/classin/lib"
+    local decoder_lib="${classin_lib_dir}/libeeo_asr_decoder.so"
+    local ort_version ort_min_version ort_bundled_soname
+    local bundled_ort bundled_ort_name bundled_ort_version
+
+    ort_version="$(jq -r '.version // empty' "$ORT_JSON")"
+    ort_min_version="$(jq -r '.minimum_bundled_version // empty' "$ORT_JSON")"
+    ort_bundled_soname="$(jq -r '.bundled_soname // empty' "$ORT_JSON")"
+
+    if [[ -f "$decoder_lib" ]]; then
+        patchelf --force-rpath --set-rpath '$ORIGIN' "$decoder_lib"
+    fi
+
+    bundled_ort="$(find "$classin_lib_dir" -maxdepth 1 -type f -name 'libonnxruntime.so.[0-9]*' \
+        -print 2>/dev/null | sort -V | tail -n 1 || true)"
+    if [[ -z "$bundled_ort" ]]; then
+        echo "No bundled ONNX Runtime found; nothing to replace."
+        return 0
+    fi
+
+    bundled_ort_name="$(basename "$bundled_ort")"
+    if [[ "$bundled_ort_name" != "$ort_bundled_soname" ]]; then
+        die "Found bundled ONNX Runtime '${bundled_ort_name}', but '${ORT_JSON}' records '${ort_bundled_soname}'. Update bundled_soname in the ONNX Runtime manifest."
+    fi
+
+    bundled_ort_version="${bundled_ort_name#libonnxruntime.so.}"
+    if printf '%s\n%s\n' "$ort_min_version" "$bundled_ort_version" | sort -V -C; then
+        echo "Bundled ONNX Runtime ${bundled_ort_version} supports C API ${ort_min_version}, keeping it."
+        return 0
+    fi
+
+    echo "Replacing ONNX Runtime ${bundled_ort_version} with ${ort_version} for ASR compatibility..."
+    ln -sf "${ORIG_LIB_DIR}/${bundled_ort_name}" "${classin_lib_dir}/${bundled_ort_name}"
+}
+
+main() {
+    extract_deb
+    patch_elf_rpaths
+    replace_onnx_runtime
+}
+
+main "$@"
