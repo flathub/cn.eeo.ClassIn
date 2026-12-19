@@ -128,3 +128,36 @@ else
     echo "Warning: patchelf='${PATCHELF_BIN:-<missing>}' od='${OD_BIN:-<missing>}' PATH='$PATH'" >&2
 fi
 
+# Replace an outdated bundled ONNX Runtime with a pinned newer commit from the
+# Git repo that supports the C API requested by
+# ClassIn's ASR decoder, and keep the original soname through a versioned
+# compatibility shim.
+
+LIB_DIR="/app/extra/opt/apps/classin/lib"
+ORIG_LIB_DIR="/app/lib"
+ORT_VERSION="1.14.1"
+ORT_MIN_VERSION="1.14.0"
+
+# The ASR decoder's run path contains a hard-coded path from the ClassIn build
+# machine. Point it at its own directory so it finds the bundled runtime.
+DECODER_LIB="${LIB_DIR}/libeeo_asr_decoder.so"
+if [[ -f "$DECODER_LIB" ]]; then
+  patchelf --force-rpath --set-rpath '$ORIGIN' "$DECODER_LIB"
+fi
+
+bundled_ort="$(find "$LIB_DIR" -maxdepth 1 -type f -name 'libonnxruntime.so.[0-9]*' \
+  -print 2>/dev/null | sort -V | tail -n 1 || true)"
+if [[ -z "$bundled_ort" ]]; then
+  echo "No bundled ONNX Runtime found; nothing to replace."
+  exit 0
+fi
+
+bundled_ort_name="$(basename "$bundled_ort")"
+bundled_ort_version="${bundled_ort_name#libonnxruntime.so.}"
+if printf '%s\n%s\n' "$ORT_MIN_VERSION" "$bundled_ort_version" | sort -V -C; then
+  echo "Bundled ONNX Runtime ${bundled_ort_version} supports C API ${ORT_MIN_VERSION}, keeping it."
+  exit 0
+fi
+
+echo "Replacing ONNX Runtime ${bundled_ort_version} with ${ORT_VERSION} for ASR compatibility..."
+ln -sf "${ORIG_LIB_DIR}/${bundled_ort_name}" "${LIB_DIR}/${bundled_ort_name}"

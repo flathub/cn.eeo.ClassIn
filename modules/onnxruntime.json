@@ -1,0 +1,58 @@
+{
+  "name": "onnxruntime-compat-shim",
+  "buildsystem": "simple",
+  "sources": [
+    {
+      "type": "file",
+      "path": "../ort/ort_compat_shim.c"
+    },
+    {
+      "type": "file",
+      "path": "../scripts/bundle-onnxruntime.sh"
+    },
+    {
+      "type": "file",
+      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/refs/heads/master/ort/ort_compat.map",
+      "sha256": "71ad5143fc103f970321460b5df495ea35325571801228397cfadfa05b93af09",
+      "x-checker-data": {
+        "type": "json",
+        "url": "https://api.github.com/repos/imngkhang/classin-appimage-wrapper/commits/master",
+        "version-query": ".sha",
+        "timestamp-query": ".commit.committer.date"
+      }
+    },
+    {
+      "type": "file",
+      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/refs/heads/master/sources/onnxruntime.json",
+      "sha256": "90b01f5da8346147193cace96b3f8cf4bca8b78ee17d8d150fcd8e214136c211",
+      "x-checker-data": {
+        "type": "json",
+        "url": "https://api.github.com/repos/imngkhang/classin-appimage-wrapper/commits/master",
+        "version-query": ".sha",
+        "timestamp-query": ".commit.committer.date"
+      }
+    }
+  ],
+  "build-commands": [
+    "install -d /app/lib",
+    "install -d /app/share/ort",
+    "chmod +x bundle-onnxruntime.sh",
+    "./bundle-onnxruntime.sh"
+  ],
+  "modules": [
+    {
+      "name": "onnxruntime",
+      "buildsystem": "cmake-ninja",
+      "config-opts": [
+        "-DCMAKE_INSTALL_LIBDIR=/app/lib"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/intel/onnxruntime.git",
+          "commit": "c57cf374b67f72575546d7b4c69a1af4972e2b54"
+        }
+      ]
+    }
+  ]
+}
