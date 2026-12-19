@@ -43,10 +43,31 @@
     {
       "name": "onnxruntime",
       "buildsystem": "cmake-ninja",
+      "subdir": "cmake",
+      "build-options": {
+        "append-path": "/usr/lib/sdk/llvm22/bin",
+        "prepend-ld-library-path": "/usr/lib/sdk/llvm22/lib",
+        "cflags": "-O2 -g -Wno-error",
+        "cxxflags": "-O2 -g -include cstdint -Wno-error -Wno-deprecated-declarations -Wno-enum-constexpr-conversion",
+        "ldflags": "-fuse-ld=lld"
+      },
       "config-opts": [
-        "-DCMAKE_INSTALL_LIBDIR=/app/lib"
+        "-DCMAKE_INSTALL_LIBDIR=/app/lib",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_CXX_COMPILER=clang++",
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        "-DCOMPILE_WARNING_AS_ERROR=OFF",
+        "-Donnxruntime_BUILD_SHARED_LIB=ON",
+        "-Donnxruntime_BUILD_UNIT_TESTS=OFF",
+        "-Donnxruntime_ENABLE_PYTHON=OFF",
+        "-Donnxruntime_USE_FULL_PROTOBUF=OFF",
+        "-Donnxruntime_DISABLE_CONTRIB_OPS=OFF",
+        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+        "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER"
       ],
       "sources": [
+        "../sources/onnxruntime-sources.json",
         {
           "type": "git",
           "url": "https://github.com/intel/onnxruntime.git",
