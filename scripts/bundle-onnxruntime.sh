@@ -31,7 +31,7 @@ fi
 
 if [[ -z "$ORT_VERSION" || -z "$ORT_MIN_VERSION" || -z "$ORT_BUNDLED_SONAME" ||
       -z "$ORT_REPLACEMENT_SONAME" ]]; then
-  echo "Error: ORT_VERSION and ORT_MIN_VERSION must be set." >&2
+  echo "Error: No ONNX Runtime entry in '$ORT_JSON'." >&2
   exit 1
 fi
 
@@ -42,6 +42,8 @@ fi
 
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
+
+bundled_ort_name="${ORT_BUNDLED_SONAME}"
 
 real_ort_soname="${ORT_REPLACEMENT_SONAME}"
 
