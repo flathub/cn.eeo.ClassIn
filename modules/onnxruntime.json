@@ -42,16 +42,15 @@
   "modules": [
     {
       "name": "onnxruntime",
-      "buildsystem": "cmake-ninja",
-      "subdir": "cmake",
-      "config-opts": [
-        "-DCMAKE_INSTALL_LIBDIR=/app/lib",
-        "-DCMAKE_BUILD_TYPE=Release",
-        "-Donnxruntime_BUILD_BENCHMARKS=OFF",
-        "-Donnxruntime_USE_TELEMETRY=OFF",
-        "-Donnxruntime_BUILD_SHARED_LIB=ON",
-        "-Donnxruntime_BUILD_UNIT_TESTS=OFF",
-        "-Donnxruntime_ENABLE_PYTHON=OFF"
+      "buildsystem": "simple",
+      "build-options": {
+        "cflags": "-O2 -g -I/run/build/onnxruntime/_build/_deps/protobuf-src/third_party/utf8_range",
+        "cxxflags": "-O2 -g -I/run/build/onnxruntime/_build/_deps/protobuf-src/third_party/utf8_range"
+      },
+      "build-commands": [
+        "cmake --compile-no-warning-as-error -S cmake -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/app -DCMAKE_INSTALL_LIBDIR=/app/lib -DCMAKE_BUILD_TYPE=Release -Donnxruntime_BUILD_BENCHMARKS=OFF -Donnxruntime_USE_TELEMETRY=OFF -Donnxruntime_BUILD_SHARED_LIB=ON -Donnxruntime_BUILD_UNIT_TESTS=OFF -Donnxruntime_ENABLE_PYTHON=OFF -DFETCHCONTENT_FULLY_DISCONNECTED=ON -DFETCHCONTENT_SOURCE_DIR_GSL=$PWD/_build/_deps/microsoft_gsl-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=$PWD/_build/_deps/json-src -DFETCHCONTENT_SOURCE_DIR_EIGEN3=$PWD/_build/_deps/eigen-src",
+        "cmake --build _build --target onnxruntime --parallel $FLATPAK_BUILDER_N_JOBS",
+        "cmake --install _build"
       ],
       "sources": [
         "../sources/onnxruntime-sources.json",
