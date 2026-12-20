@@ -100,7 +100,7 @@ patch_elf_rpaths() {
         existing="$("$patchelf_bin" --print-rpath "$file" 2>/dev/null)" || continue
         file_dir="$(dirname "$file")"
 
-        entries=("$ORIGIN" "$(relative_origin_entry "$file_dir" "$ORIG_LIB_DIR")")
+        entries=('$ORIGIN' "$(relative_origin_entry "$file_dir" "$ORIG_LIB_DIR")")
         if [[ -d "${ORIG_LIB_DIR}/plugins" ]]; then
             entries+=("$(relative_origin_entry "$file_dir" "${ORIG_LIB_DIR}/plugins")")
         fi
@@ -129,15 +129,18 @@ patch_elf_rpaths() {
 replace_onnx_runtime() {
     local classin_lib_dir="${EXTRA_DIR}/opt/apps/classin/lib"
     local decoder_lib="${classin_lib_dir}/libeeo_asr_decoder.so"
+    local patchelf_bin
     local ort_version ort_min_version ort_bundled_soname
     local bundled_ort bundled_ort_name bundled_ort_version
+
+    patchelf_bin="$(find_tool patchelf /app/bin/patchelf)"
 
     ort_version="$(jq -r '.version // empty' "$ORT_JSON")"
     ort_min_version="$(jq -r '.minimum_bundled_version // empty' "$ORT_JSON")"
     ort_bundled_soname="$(jq -r '.bundled_soname // empty' "$ORT_JSON")"
 
-    if [[ -f "$decoder_lib" ]]; then
-        patchelf --force-rpath --set-rpath '$ORIGIN' "$decoder_lib"
+    if [[ -f "$decoder_lib" && -n "$patchelf_bin" ]]; then
+        "$patchelf_bin" --force-rpath --set-rpath '$ORIGIN' "$decoder_lib"
     fi
 
     bundled_ort="$(find "$classin_lib_dir" -maxdepth 1 -type f -name 'libonnxruntime.so.[0-9]*' \

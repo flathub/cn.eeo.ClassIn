@@ -44,6 +44,7 @@ TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 bundled_ort_name="${ORT_BUNDLED_SONAME}"
+bundled_ort_version="${bundled_ort_name#libonnxruntime.so.}"
 
 real_ort_soname="${ORT_REPLACEMENT_SONAME}"
 
