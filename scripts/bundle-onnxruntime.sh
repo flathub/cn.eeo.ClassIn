@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# This file is part of the ClassIn AppImage wrapper.
+# This file is part of the ClassIn Flatpak wrapper.
 # Licensed under the GNU General Public License v3.0 only; see LICENSE.GPL3.
 #
 # Patch the ASR decoder rpath, check the bundled ONNX Runtime version, and
@@ -10,7 +10,7 @@ set -euox pipefail
 
 LIB_DIR="/app/lib"
 SHARE_DIR="/app/share/ort"
-ORT_JSON="./onnxruntime.json}"
+ORT_JSON="./onnxruntime.json"
 
 ORT_VERSION="$(jq -r '.version // empty' "$ORT_JSON")"
 ORT_MIN_VERSION="$(jq -r '.minimum_bundled_version // empty' "$ORT_JSON")"
