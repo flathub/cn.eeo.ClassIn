@@ -50,7 +50,7 @@
       "build-commands": [
         "cmake --compile-no-warning-as-error -S cmake -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/app -DCMAKE_INSTALL_LIBDIR=/app/lib -DCMAKE_BUILD_TYPE=Release -Donnxruntime_BUILD_BENCHMARKS=OFF -Donnxruntime_USE_TELEMETRY=OFF -Donnxruntime_BUILD_SHARED_LIB=ON -Donnxruntime_BUILD_UNIT_TESTS=OFF -Donnxruntime_ENABLE_PYTHON=OFF -DFETCHCONTENT_FULLY_DISCONNECTED=ON -DFETCHCONTENT_SOURCE_DIR_GSL=$PWD/_build/_deps/microsoft_gsl-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=$PWD/_build/_deps/json-src -DFETCHCONTENT_SOURCE_DIR_EIGEN3=$PWD/_build/_deps/eigen-src",
         "cmake --build _build --target onnxruntime --parallel $FLATPAK_BUILDER_N_JOBS",
-        "cmake --install _build"
+        "set -eu; onnx_build=/run/build/onnxruntime/_build; real_lib=$(readlink -f \"$onnx_build/libonnxruntime.so\"); test -f \"$real_lib\"; install -Dm0755 \"$real_lib\" \"/app/lib/$(basename \"$real_lib\")\""
       ],
       "sources": [
         "../sources/onnxruntime-sources.json",
