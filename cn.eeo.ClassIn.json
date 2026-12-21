@@ -35,12 +35,15 @@
         "/share/gtk-doc",
         "/share/locale",
         "/share/man",
+        "/share/doc",
+        "/share/zsh",
         "/share/runtime"
     ],
     "modules": [
         "modules/patchelf.json",
         "modules/x11-deps.json",
         "modules/python3-deps.json",
+        "modules/onnxruntime.json",
         "modules/classin-bridge.json",
         "modules/classin-exit-guard.json",
         "modules/classin-compat-libs.json",
