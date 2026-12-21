@@ -35,6 +35,8 @@
         "/share/gtk-doc",
         "/share/locale",
         "/share/man",
+        "/share/doc",
+        "/share/zsh",
         "/share/runtime"
     ],
     "modules": [

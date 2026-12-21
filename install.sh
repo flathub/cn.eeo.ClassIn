@@ -74,7 +74,7 @@ extract_deb() {
 }
 
 patch_elf_rpaths() {
-    local patchelf_bin od_bin tmp_dir file_list file magic existing file_dir entry new_rpath patched=0
+    local patchelf_bin od_bin tmp_dir="" file_list file magic existing file_dir entry new_rpath patched=0
     local -a entries old_entries
 
     patchelf_bin="$(find_tool patchelf /app/bin/patchelf)"
@@ -86,7 +86,7 @@ patch_elf_rpaths() {
     fi
 
     tmp_dir="$(mktemp -d)"
-    trap 'rm -rf "$tmp_dir"' RETURN
+    trap '[[ -n "${tmp_dir:-}" ]] && rm -rf -- "$tmp_dir"' RETURN
 
     # Write candidate paths to a temp file to avoid /dev/fd issues in restricted sandboxes.
     file_list="${tmp_dir}/elf_files.list"
@@ -161,8 +161,14 @@ replace_onnx_runtime() {
         return 0
     fi
 
+    local rel_lib_dir target_ort
+    rel_lib_dir="$(relative_origin_entry "$classin_lib_dir" "$ORIG_LIB_DIR")"
+    rel_lib_dir="${rel_lib_dir#\$ORIGIN}"
+    rel_lib_dir="${rel_lib_dir#/}"
+
+    target_ort="${rel_lib_dir:+${rel_lib_dir}/}${bundled_ort_name}"
     echo "Replacing ONNX Runtime ${bundled_ort_version} with ${ort_version} for ASR compatibility..."
-    ln -sf "${ORIG_LIB_DIR}/${bundled_ort_name}" "${classin_lib_dir}/${bundled_ort_name}"
+    ln -sfn "$target_ort" "${classin_lib_dir}/${bundled_ort_name}"
 }
 
 main() {
