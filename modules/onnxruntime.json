@@ -12,24 +12,30 @@
     },
     {
       "type": "file",
-      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/refs/heads/master/ort/ort_compat.map",
+      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/7bf6b1ef35848ee092b97ef3a0396a5895e0c90d/ort/ort_compat.map",
       "sha256": "71ad5143fc103f970321460b5df495ea35325571801228397cfadfa05b93af09",
       "x-checker-data": {
         "type": "json",
         "url": "https://api.github.com/repos/imngkhang/classin-appimage-wrapper/commits/master",
-        "version-query": ".sha",
-        "timestamp-query": ".commit.committer.date"
+        "version-data-url": "\"https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/\\(.sha)/manifest.json\"",
+        "version-query": "[.architectures.x86_64.version, .architectures.aarch64.version] | select(all(.[]; type == \"string\" and length > 0)) | join(\" / \")",
+        "url-query": "\"https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/\\(.sha)/ort/ort_compat.map\"",
+        "timestamp-query": ".commit.committer.date",
+        "update-group": "classin"
       }
     },
     {
       "type": "file",
-      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/refs/heads/master/sources/onnxruntime.json",
+      "url": "https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/7bf6b1ef35848ee092b97ef3a0396a5895e0c90d/sources/onnxruntime.json",
       "sha256": "8abe924e6b8c36dbc964768747823eaf7cb512111dd0ffc5ed2e4ae8ed32ced0",
       "x-checker-data": {
         "type": "json",
         "url": "https://api.github.com/repos/imngkhang/classin-appimage-wrapper/commits/master",
-        "version-query": ".sha",
-        "timestamp-query": ".commit.committer.date"
+        "version-data-url": "\"https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/\\(.sha)/manifest.json\"",
+        "version-query": "[.architectures.x86_64.version, .architectures.aarch64.version] | select(all(.[]; type == \"string\" and length > 0)) | join(\" / \")",
+        "url-query": "\"https://raw.githubusercontent.com/imngkhang/classin-appimage-wrapper/\\(.sha)/sources/onnxruntime.json\"",
+        "timestamp-query": ".commit.committer.date",
+        "update-group": "classin"
       }
     }
   ],

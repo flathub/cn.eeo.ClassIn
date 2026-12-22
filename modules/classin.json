@@ -14,8 +14,9 @@
             "x-checker-data": {
                 "type": "json",
                 "url": "https://www.eeo.cn/sysshare/custom/download_conf.json",
-                "version-query": ".[] | select(.confName==\"eeocn_linux_amd64_version\") | .confValue",
-                "url-query": ".[] | select(.confName==\"eeocn_linux_amd64\") | .confValue"
+                "version-query": "INDEX(.confName) | [.eeocn_linux_amd64_version.confValue, .eeocn_linux_arm_version.confValue] | select(all(.[]; type == \"string\" and length > 0)) | join(\" / \")",
+                "url-query": ".[] | select(.confName==\"eeocn_linux_amd64\") | .confValue",
+                "update-group": "classin"
             }
         },
         {
@@ -30,8 +31,9 @@
             "x-checker-data": {
                 "type": "json",
                 "url": "https://www.eeo.cn/sysshare/custom/download_conf.json",
-                "version-query": ".[] | select(.confName==\"eeocn_linux_arm_version\") | .confValue",
-                "url-query": ".[] | select(.confName==\"eeocn_linux_arm\") | .confValue"
+                "version-query": "INDEX(.confName) | [.eeocn_linux_amd64_version.confValue, .eeocn_linux_arm_version.confValue] | select(all(.[]; type == \"string\" and length > 0)) | join(\" / \")",
+                "url-query": ".[] | select(.confName==\"eeocn_linux_arm\") | .confValue",
+                "update-group": "classin"
             }
         },
         {
